@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Api\Auth\AuthController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -8,10 +8,9 @@ Route::get('/', function () {
 });
 
 Route::post('/register', [AuthController::class, 'register']);
-Route::post('/verify-otp', [AuthController::class, 'verifyOtp']);
+Route::post('/verify-otp', [AuthController::class, 'verifyOTP']);
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth');
 
 Route::get('/home', function () {
-    return view('welcome');
-})->middleware('auth')->name('home');
+    return view('welcome'); })->middleware('auth')->name('home');
